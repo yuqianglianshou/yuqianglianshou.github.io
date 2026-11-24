@@ -204,11 +204,7 @@
     margin: 0 0 14px;
     padding: 0 0 9px;
     color: t.$color-focus;
-    background: transparent;
-    border: 0;
     border-bottom: 1px solid t.$color-divider-soft;
-    border-radius: 0;
-    box-shadow: none;
     font-size: 1.08em;
     font-weight: 500;
   }
@@ -342,6 +338,180 @@
     border-radius: t.$radius-small;
   }
 
+  .post .post-caption {
+    margin: 8px 0 26px;
+    padding-left: 0;
+    color: t.$color-text-caption;
+    font-size: .92em;
+    text-align: center;
+  }
+
+  .post math {
+    font-family: t.$font-math;
+    font-size: 1.15em;
+  }
+
+  /* 行间公式在窄屏放不下时只滚动公式自身，不撑宽页面。 */
+  .post .math-block {
+    margin: 14px 0 18px;
+    padding: 4px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .post .math-left {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .post .math-right {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  /* 正文标题：限定在文章页内，关于 / 归档 / 标签页的卡片与分组标题各有自己的样式。
+     h1、h2 与正文左缘外侧对齐，h3 及以下与段落缩进对齐，用位置、字号、颜色三者区分层级。 */
+  .post-page .post h1,
+  .post-page .post h2,
+  .post-page .post h3,
+  .post-page .post h4,
+  .post-page .post h5,
+  .post-page .post h6 {
+    color: t.$color-heading;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* 旧文章常写成“## **标题**”，字重统一由标题级别决定。 */
+  .post-page .post h1 strong,
+  .post-page .post h2 strong,
+  .post-page .post h3 strong,
+  .post-page .post h4 strong {
+    font-weight: inherit;
+  }
+
+  .post-page .post h1,
+  .post-page .post h2 {
+    margin: 44px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid t.$color-prose-rule;
+    font-size: 1.45em;
+  }
+
+  .post-page .post h1 {
+    font-size: 1.65em;
+  }
+
+  .post-page .post h3 {
+    margin: 30px 0 10px;
+    padding-left: t.$indent-prose;
+    color: t.$color-focus;
+    font-size: 1.18em;
+  }
+
+  .post-page .post h4,
+  .post-page .post h5,
+  .post-page .post h6 {
+    margin: 24px 0 8px;
+    padding-left: t.$indent-prose;
+    font-size: 1.05em;
+  }
+
+  .post-page .post h5,
+  .post-page .post h6 {
+    color: t.$color-text-caption;
+    font-size: 1em;
+  }
+
+  /* 连续标题之间只保留一级间距，避免“大标题 + 小标题”中间出现空洞。 */
+  .post-page .post h1 + h2,
+  .post-page .post h2 + h3,
+  .post-page .post h3 + h4 {
+    margin-top: 18px;
+  }
+
+  /* 部分旧文章在大标题后又手写了分隔线，标题自带细线后不再重复显示。 */
+  .post-page .post h1 + hr,
+  .post-page .post h2 + hr {
+    display: none;
+  }
+
+  /* 引用：左缘与段落文字对齐，上下留白对称，不再紧贴后一段。 */
+  .post-page .post blockquote {
+    margin: 20px 0 20px t.$indent-prose;
+    padding: 12px 20px;
+    color: t.$color-text-strong;
+    background: t.$color-prose-surface;
+    border-left: 3px solid t.$color-quote-accent;
+    border-radius: 0 t.$radius-small t.$radius-small 0;
+  }
+
+  .post-page .post blockquote p {
+    margin: 0;
+    padding-left: 0;
+    line-height: 1.8;
+  }
+
+  .post-page .post blockquote p + p {
+    margin-top: 10px;
+  }
+
+  .post-page .post blockquote h1,
+  .post-page .post blockquote h2,
+  .post-page .post blockquote h3,
+  .post-page .post blockquote h4 {
+    margin: 18px 0 10px;
+    padding: 0;
+    border: 0;
+    font-size: 1.1em;
+  }
+
+  .post-page .post blockquote > :first-child {
+    margin-top: 0;
+  }
+
+  .post-page .post blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* 表格：容器由 _plugins/table-wrapper.rb 在构建时生成，只保留横向细线，列对齐以 Markdown 中的声明为准。 */
+  .post-page .post .table-wrapper {
+    margin: 20px 0 26px t.$indent-prose;
+    overflow-x: auto;
+    border: 1px solid t.$color-prose-rule;
+    border-radius: t.$radius-small;
+  }
+
+  .post-page .post table {
+    width: 100%;
+    font-size: .95em;
+    line-height: 1.7;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-page .post th,
+  .post-page .post td {
+    /* 列数较多时不再无限压窄单元格，放不下就由容器滚动。 */
+    min-width: 5.5em;
+    padding: 9px 16px;
+    vertical-align: middle;
+  }
+
+  .post-page .post th {
+    color: t.$color-focus;
+    background: t.$color-prose-surface;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .post-page .post tbody td {
+    border-top: 1px solid t.$color-prose-rule;
+  }
+
+  /* 文首题记：沿用“### 一句话”的写法，与上面的普通 h3 同优先级，必须写在其后。 */
   .post > h3:first-child {
     margin: 0 0 28px;
     padding: 12px 18px;
@@ -439,7 +609,7 @@
   .post-list .excerpt {
     margin: 0 0 18px;
     padding: 0 0 0 16px;
-    border-left: 2px solid #6fa391;
+    border-left: 2px solid t.$color-quote-accent;
     color: t.$color-text-secondary;
     font-size: 1em;
     line-height: 1.9em;

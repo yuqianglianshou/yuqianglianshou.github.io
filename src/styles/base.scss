@@ -25,7 +25,6 @@ ol, ul {
 
 blockquote, q {
   quotes: none;
-  background-color: #f0f0f0;
 }
 blockquote:before, blockquote:after {
   content: '';
@@ -98,7 +97,7 @@ h2,
 h3,
 h4,
 h5,
-h5 {
+h6 {
   margin-top: 1.0em;
   margin-bottom: .5em;
   font-family: t.$font-body;
@@ -115,26 +114,14 @@ h1 {
 
 h2 {
   font-size: 1.5em;
-  /*background:#B9D3EE;*/
-  /*text-align: center;*/
 }
 
 h3 {
   font-size: 1.2em;
-  border-radius: 4px;
-  padding: 6px 15px;
-  margin-bottom: 18px;
-  margin-top: 10px;
-  background: #c3d5fb;
-  box-shadow: 0 2px 6px rgba(70, 110, 150, .12);
-  border-left: 4px solid #9dc9d3;
-  border-bottom: none;
-  position: relative;
 }
 
 h4 {
   font-size: 1.2em;
-  padding: 6px 15px;
 }
 
 h5 {
@@ -144,7 +131,7 @@ p {
   margin-bottom: 10px;
   margin-top: 5px;
   line-height: 1.7em;
-  padding-left: 20px;
+  padding-left: t.$indent-prose;
 }
 
 strong {
@@ -152,20 +139,6 @@ strong {
 
 em {
   font-style: italic; }
-
-blockquote {
-  padding-top: 10px;
-  padding-bottom: 1px;
-  padding-left: 10px;
-  margin-left: 20px;
-
-  font-family: t.$font-body;
-  font-weight: lighter;
-  font-size: 1em;
-  border-left: 3px solid t.$color-text-strong;
-}
-blockquote p:last-child {
-  margin-bottom: 0; }
 
 ol, ul {
   margin: 0 0 1.3em 2.5em; }
@@ -207,43 +180,3 @@ pre code {
   background: none;
   border: none;
   word-wrap: normal; }
-
-table {
-  color: t.$color-text-primary;
-  font-size: .9em;
-  text-align: center;
-  line-height: 40px;
-  border: 2px solid t.$color-table-line;
-  width: 90%;
-  margin: 50px auto; }
-
-thead tr:first-child {
-  background-color: #E0EEEE;
-  color: t.$color-table-line;
-  text-align: center;
-  border: 1px solid t.$color-table-line;
-}
-th {
-  font-weight: bold;
-  border: 1px solid t.$color-table-line;
-}
-th,
-td {
-  padding-left: 20px;
-}
-table thead tr th {
-  text-align: center;
-}
-
-th:first-child, td:first-child {
-  padding-right: 15px;
-}
-
-tbody td {
-  font-size: .85em;
-  border: 1px solid t.$color-table-line;
-}
-td:last-child {
-  padding-right: 10px;
-  border: 1px solid t.$color-table-line;
-}

@@ -186,7 +186,7 @@ input[type="tel"]:-ms-input-placeholder {
   letter-spacing: -1px;
 }
 
-/* 所有文章 / 标签页共用的分组列表：与关于页卡片标题同一套绿色细线风格，替代全局 h3 的蓝色色条。 */
+/* 所有文章 / 标签页共用的分组列表：与关于页卡片标题同一套绿色细线风格。 */
 .tag-index ul,
 .list-group__items {
   margin: 0;
@@ -251,11 +251,7 @@ input[type="tel"]:-ms-input-placeholder {
   margin: 0 0 10px;
   padding: 0 0 8px;
   color: t.$color-focus;
-  background: transparent;
-  border: 0;
   border-bottom: 1px solid t.$color-divider-soft;
-  border-radius: 0;
-  box-shadow: none;
   font-size: 1.15em;
   font-weight: 500;
   /* 锚点跳转时给顶部固定导航留出空间。 */
